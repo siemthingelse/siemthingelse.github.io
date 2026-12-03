@@ -1,0 +1,29 @@
+---
+import type { Post } from '../utils/posts';
+import { readingTime } from '../utils/posts';
+import FormattedDate from './FormattedDate.astro';
+import TagPill from './TagPill.astro';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, description, pubDatetime, tags } = post.data;
+---
+<article class="group relative rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition hover:-translate-y-0.5 hover:border-emerald-500/40 hover:bg-slate-900/70">
+  <div class="flex items-center gap-3 font-mono text-xs text-slate-500">
+    <FormattedDate date={pubDatetime} />
+    <span>·</span>
+    <span>{readingTime(post.body)} min</span>
+  </div>
+  <h3 class="mt-3 text-xl font-semibold tracking-tight text-white transition group-hover:text-emerald-300">
+    <a href={`/posts/${post.id}/`}>
+      <span class="absolute inset-0" aria-hidden="true"></span>
+      {title}
+    </a>
+  </h3>
+  <p class="mt-2 line-clamp-3 text-slate-400">{description}</p>
+  {tags.length > 0 && (
+    <div class="mt-4 flex flex-wrap gap-2">
+      {tags.map((tag) => <TagPill tag={tag} />)}
+    </div>
+  )}
+</article>

@@ -1,37 +1,61 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import TagPill from '../../components/TagPill.astro';
+import { getPosts, readingTime, type Post } from '../../utils/posts';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
   }));
 }
 
-const { post } = Astro.props;
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
+const { title, description, pubDatetime, tags } = post.data;
 ---
-<html lang="es" class="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{post.data.title} — SIEMthing Else</title>
-  </head>
-  <body class="bg-[#0b0f19] text-slate-100 font-sans antialiased min-h-screen">
-    <article class="max-w-3xl mx-auto px-6 py-16">
-      <a href="/" class="text-xs font-mono text-emerald-400 hover:underline">
-        ← volver al índice
-      </a>
-      <h1 class="text-3xl font-bold tracking-tight text-white mt-4 mb-2">
-        {post.data.title}
-      </h1>
-      <p class="text-slate-400 text-sm mb-8">
-        {post.data.pubDatetime.toISOString().slice(0, 10)}
-      </p>
-      <div class="space-y-4 text-slate-200 leading-relaxed [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-slate-800 [&_pre]:overflow-x-auto [&_code]:font-mono [&_code]:text-sm">
-        <Content />
+<BaseLayout title={title} description={description}>
+  <article class="mx-auto max-w-3xl px-6 py-16">
+    <a href="/posts/" class="font-mono text-sm text-emerald-400 hover:underline">← todos los artículos</a>
+
+    <header class="mt-8 border-b border-slate-800 pb-8">
+      <div class="flex items-center gap-3 font-mono text-xs text-slate-500">
+        <FormattedDate date={pubDatetime} />
+        <span>·</span>
+        <span>{readingTime(post.body)} min de lectura</span>
       </div>
-    </article>
-  </body>
-</html>
+      <h1 class="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">{title}</h1>
+      <p class="mt-4 text-lg text-slate-400">{description}</p>
+      {tags.length > 0 && (
+        <div class="mt-6 flex flex-wrap gap-2">
+          {tags.map((tag) => <TagPill tag={tag} />)}
+        </div>
+      )}
+    </header>
+
+    <div class="prose prose-invert prose-slate mt-10 max-w-none prose-headings:tracking-tight prose-a:text-emerald-400 prose-a:no-underline hover:prose-a:underline prose-code:font-mono prose-img:rounded-xl">
+      <Content />
+    </div>
+
+    {(newer || older) && (
+      <nav class="mt-16 grid gap-4 border-t border-slate-800 pt-8 sm:grid-cols-2">
+        {older ? (
+          <a href={`/posts/${older.id}/`} class="rounded-xl border border-slate-800 p-4 transition hover:border-emerald-500/40">
+            <span class="font-mono text-xs text-slate-500">← anterior</span>
+            <p class="mt-1 font-semibold text-white">{older.data.title}</p>
+          </a>
+        ) : <div />}
+        {newer && (
+          <a href={`/posts/${newer.id}/`} class="rounded-xl border border-slate-800 p-4 text-right transition hover:border-emerald-500/40">
+            <span class="font-mono text-xs text-slate-500">siguiente →</span>
+            <p class="mt-1 font-semibold text-white">{newer.data.title}</p>
+          </a>
+        )}
+      </nav>
+    )}
+  </article>
+</BaseLayout>
