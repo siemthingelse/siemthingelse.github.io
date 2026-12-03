@@ -1,0 +1,45 @@
+---
+// GA4 amb Google Consent Mode v2 (mode bàsic): tot denegat per defecte i
+// gtag.js només es carrega quan el visitant accepta al bàner.
+import { GA_MEASUREMENT_ID } from '../config';
+const id = /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID) && GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX' ? GA_MEASUREMENT_ID : '';
+---
+{id && (
+  <script is:inline define:vars={{ id }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+    });
+
+    var KEY = 'cookie-consent';
+    var loaded = false;
+
+    function loadGA() {
+      if (loaded) return;
+      loaded = true;
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', id, { anonymize_ip: true });
+    }
+
+    window.__consent = {
+      get: function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+      set: function (v) {
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        if (v === 'granted') loadGA();
+        else if (loaded) location.reload(); // treure el consentiment: recarrega sense GA
+      },
+    };
+
+    if (window.__consent.get() === 'granted') loadGA();
+  </script>
+)}

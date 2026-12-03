@@ -1,0 +1,47 @@
+---
+import { GA_MEASUREMENT_ID } from '../config';
+const enabled = /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID) && GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX';
+---
+{enabled && (
+  <div
+    id="cookie-banner"
+    role="dialog"
+    aria-live="polite"
+    aria-label="Cookie consent"
+    hidden
+    class="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-xl rounded-2xl border border-slate-700 bg-slate-900/95 p-5 shadow-2xl backdrop-blur sm:inset-x-auto sm:right-6 sm:bottom-6"
+  >
+    <p class="text-sm leading-relaxed text-slate-300">
+      I use Google Analytics cookies to see which posts are read. They are only set if you accept.
+      <a href="/privacy/" class="text-accent hover:underline">Privacy policy</a>.
+    </p>
+    <div class="mt-4 flex justify-end gap-2">
+      <button type="button" data-consent="denied" class="rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-slate-500">
+        Reject
+      </button>
+      <button type="button" data-consent="granted" class="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-accent/85">
+        Accept
+      </button>
+    </div>
+  </div>
+)}
+
+<script>
+  const banner = document.getElementById('cookie-banner');
+  const consent = (window as any).__consent;
+  if (banner && consent) {
+    if (!consent.get()) banner.hidden = false;
+    banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        consent.set(btn.dataset.consent);
+        banner.hidden = true;
+      }),
+    );
+    document.querySelectorAll('[data-cookie-settings]').forEach((el) =>
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        banner.hidden = false;
+      }),
+    );
+  }
+</script>

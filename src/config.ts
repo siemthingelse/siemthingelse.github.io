@@ -33,3 +33,7 @@ export const CATEGORIES = [
   { name: 'Homelab', tag: 'homelab', icon: 'chip' },
   { name: 'Experiments', tag: 'experiments', icon: 'wifi' },
 ] as const;
+
+// Google Analytics 4. Posa aquí el teu "Measurement ID" (format G-XXXXXXXXXX).
+// Si el deixes buit, no es carrega res d'Analytics ni surt el bàner de cookies.
+export const GA_MEASUREMENT_ID = '';

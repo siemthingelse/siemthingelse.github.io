@@ -1,5 +1,5 @@
 ---
-import { SITE, SOCIALS } from '../config';
+import { SITE, SOCIALS, GA_MEASUREMENT_ID } from '../config';
 import SocialIcon from './SocialIcon.astro';
 
 const year = new Date().getFullYear();
@@ -9,6 +9,7 @@ const year = new Date().getFullYear();
     <div class="text-center sm:text-left">
       <p class="flex items-center justify-center gap-2 font-bold text-white sm:justify-start"><img src="/logo-mark.png" alt="" width="24" height="24" class="h-6 w-6 rounded" /><span><span class="text-accent">SIEM</span>thing Else</span></p>
       <p class="mt-1 text-sm text-slate-500">© {year} {SITE.author} · {SITE.tagline}</p>
+      <p class="mt-1 text-xs text-slate-600"><a href="/privacy/" class="hover:text-slate-400">Privacy</a>{GA_MEASUREMENT_ID && <> · <a href="#" data-cookie-settings class="hover:text-slate-400">Cookie settings</a></>}</p>
     </div>
     <ul class="flex items-center gap-2">
       {SOCIALS.map((s) => (

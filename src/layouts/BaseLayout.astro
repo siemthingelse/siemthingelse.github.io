@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 import { SITE } from '../config';
 
 interface Props {
@@ -40,6 +42,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     />
+    <Analytics />
   </head>
   <body class="min-h-screen flex flex-col bg-[#0b0f19] text-slate-300 font-sans antialiased">
     <Header />
@@ -47,5 +50,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <CookieBanner />
   </body>
 </html>
