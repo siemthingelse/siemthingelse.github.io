@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 <footer class="mt-24 border-t border-slate-800/80">
   <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row">
     <div class="text-center sm:text-left">
-      <p class="font-mono text-sm font-semibold text-white"><span class="text-emerald-400">&gt;_</span> {SITE.title}</p>
+      <p class="flex items-center justify-center gap-2 font-bold text-white sm:justify-start"><img src="/logo-mark.png" alt="" width="24" height="24" class="h-6 w-6 rounded" /><span><span class="text-accent">SIEM</span>thing Else</span></p>
       <p class="mt-1 text-sm text-slate-500">© {year} {SITE.author} · {SITE.tagline}</p>
     </div>
     <ul class="flex items-center gap-2">
@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
             title={s.name}
             target={s.href.startsWith('http') ? '_blank' : undefined}
             rel={s.href.startsWith('http') ? 'noopener noreferrer me' : undefined}
-            class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 text-slate-400 transition hover:border-emerald-500/50 hover:text-emerald-400"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 text-slate-400 transition hover:border-accent/50 hover:text-accent"
           >
             <SocialIcon icon={s.icon} />
           </a>

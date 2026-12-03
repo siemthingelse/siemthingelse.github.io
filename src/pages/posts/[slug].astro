@@ -20,7 +20,7 @@ const { title, description, pubDatetime, tags } = post.data;
 ---
 <BaseLayout title={title} description={description}>
   <article class="mx-auto max-w-3xl px-6 py-16">
-    <a href="/posts/" class="font-mono text-sm text-emerald-400 hover:underline">← todos los artículos</a>
+    <a href="/posts/" class="font-mono text-sm text-accent hover:underline">← todos los artículos</a>
 
     <header class="mt-8 border-b border-slate-800 pb-8">
       <div class="flex items-center gap-3 font-mono text-xs text-slate-500">
@@ -37,20 +37,20 @@ const { title, description, pubDatetime, tags } = post.data;
       )}
     </header>
 
-    <div class="prose prose-invert prose-slate mt-10 max-w-none prose-headings:tracking-tight prose-a:text-emerald-400 prose-a:no-underline hover:prose-a:underline prose-code:font-mono prose-img:rounded-xl">
+    <div class="prose prose-invert prose-slate mt-10 max-w-none prose-headings:tracking-tight prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-code:font-mono prose-img:rounded-xl">
       <Content />
     </div>
 
     {(newer || older) && (
       <nav class="mt-16 grid gap-4 border-t border-slate-800 pt-8 sm:grid-cols-2">
         {older ? (
-          <a href={`/posts/${older.id}/`} class="rounded-xl border border-slate-800 p-4 transition hover:border-emerald-500/40">
+          <a href={`/posts/${older.id}/`} class="rounded-xl border border-slate-800 p-4 transition hover:border-accent/40">
             <span class="font-mono text-xs text-slate-500">← anterior</span>
             <p class="mt-1 font-semibold text-white">{older.data.title}</p>
           </a>
         ) : <div />}
         {newer && (
-          <a href={`/posts/${newer.id}/`} class="rounded-xl border border-slate-800 p-4 text-right transition hover:border-emerald-500/40">
+          <a href={`/posts/${newer.id}/`} class="rounded-xl border border-slate-800 p-4 text-right transition hover:border-accent/40">
             <span class="font-mono text-xs text-slate-500">siguiente →</span>
             <p class="mt-1 font-semibold text-white">{newer.data.title}</p>
           </a>
