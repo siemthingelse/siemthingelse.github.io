@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime()
+);
+---
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIEMthing Else — Cybersecurity, Local IoT & Home Automation</title>
+  </head>
+  <body class="bg-[#0b0f19] text-slate-100 font-sans antialiased min-h-screen">
+    <main class="max-w-3xl mx-auto px-6 py-16">
+      <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-3">
+        // lab & field notes
+      </p>
+      <h1 class="text-4xl font-bold tracking-tight text-white mb-3">
+        SIEMthing Else
+      </h1>
+      <p class="text-slate-400 text-lg mb-10">
+        Ciberseguridad, detección, IoT local y automatización con Home Assistant.
+      </p>
+      <div class="space-y-4">
+        {posts.map((post) => (
+          <a
+            href={`/posts/${post.id}/`}
+            class="block p-5 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-emerald-500/50 transition"
+          >
+            <h2 class="text-xl font-semibold text-white">{post.data.title}</h2>
+            <p class="text-slate-400 text-sm mt-1">{post.data.description}</p>
+            {post.data.tags.length > 0 && (
+              <div class="flex flex-wrap gap-2 mt-3">
+                {post.data.tags.map((tag) => (
+                  <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-emerald-300">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </a>
+        ))}
+      </div>
+    </main>
+  </body>
+</html>
