@@ -3,18 +3,18 @@ export const SITE = {
   title: 'SIEMthing Else',
   tagline: "There's always something else to explore.",
   description:
-    'Ciberseguridad, detección de amenazas, IoT local y automatización del hogar con Home Assistant.',
+    'Cybersecurity, threat detection, local IoT, homelab and home automation with Home Assistant.',
   author: 'Jordi',
-  lang: 'es',
-  locale: 'es-ES',
+  lang: 'en',
+  locale: 'en-GB',
 };
 
 // Menú de navegació de la capçalera.
 export const NAV = [
-  { label: 'Inicio', href: '/' },
-  { label: 'Artículos', href: '/posts/' },
+  { label: 'Home', href: '/' },
+  { label: 'Posts', href: '/posts/' },
   { label: 'Tags', href: '/tags/' },
-  { label: 'Sobre mí', href: '/about/' },
+  { label: 'About', href: '/about/' },
 ];
 
 // Xarxes socials del peu de pàgina.

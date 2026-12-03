@@ -36,15 +36,15 @@ const tags = getTags(posts);
         ))}
       </ul>
       <p class="max-w-2xl text-lg leading-relaxed text-slate-300">
-        Notas reales de laboratorio sobre ciberseguridad, detección de amenazas, IoT local,
-        homelab y automatización con Home Assistant. Sin nube cuando no hace falta.
+        Real lab notes on cybersecurity, threat detection, local IoT, homelabs
+        and home automation with Home Assistant. No cloud when you don't need it.
       </p>
       <div class="flex flex-wrap justify-center gap-3">
         <a href="/posts/" class="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-accent/85">
-          Leer artículos
+          Read the posts
         </a>
         <a href="/rss.xml" class="rounded-lg border border-slate-700 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-accent/50 hover:text-white">
-          Suscribirse (RSS)
+          Subscribe (RSS)
         </a>
       </div>
     </div>
@@ -53,21 +53,21 @@ const tags = getTags(posts);
   <!-- Últims articles -->
   <section class="mx-auto max-w-5xl px-6 pt-16">
     <div class="flex items-end justify-between gap-4">
-      <h2 class="text-2xl font-bold tracking-tight text-white">Últimos artículos</h2>
-      <a href="/posts/" class="font-mono text-sm text-accent hover:underline">ver todos →</a>
+      <h2 class="text-2xl font-bold tracking-tight text-white">Latest posts</h2>
+      <a href="/posts/" class="font-mono text-sm text-accent hover:underline">view all →</a>
     </div>
     {latest.length > 0 ? (
       <div class="mt-8 grid gap-6 md:grid-cols-2">
         {latest.map((post) => <PostCard post={post} />)}
       </div>
     ) : (
-      <p class="mt-8 text-slate-500">Todavía no hay artículos publicados.</p>
+      <p class="mt-8 text-slate-500">No posts published yet.</p>
     )}
   </section>
 
   {tags.length > 0 && (
     <section class="mx-auto max-w-5xl px-6 pt-16">
-      <h2 class="text-2xl font-bold tracking-tight text-white">Temas</h2>
+      <h2 class="text-2xl font-bold tracking-tight text-white">Topics</h2>
       <div class="mt-6 flex flex-wrap gap-2">
         {tags.map(({ tag, count }) => <TagPill tag={tag} count={count} />)}
       </div>

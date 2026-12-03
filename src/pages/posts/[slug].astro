@@ -20,13 +20,13 @@ const { title, description, pubDatetime, tags } = post.data;
 ---
 <BaseLayout title={title} description={description}>
   <article class="mx-auto max-w-3xl px-6 py-16">
-    <a href="/posts/" class="font-mono text-sm text-accent hover:underline">← todos los artículos</a>
+    <a href="/posts/" class="font-mono text-sm text-accent hover:underline">← all posts</a>
 
     <header class="mt-8 border-b border-slate-800 pb-8">
       <div class="flex items-center gap-3 font-mono text-xs text-slate-500">
         <FormattedDate date={pubDatetime} />
         <span>·</span>
-        <span>{readingTime(post.body)} min de lectura</span>
+        <span>{readingTime(post.body)} min read</span>
       </div>
       <h1 class="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">{title}</h1>
       <p class="mt-4 text-lg text-slate-400">{description}</p>
@@ -45,13 +45,13 @@ const { title, description, pubDatetime, tags } = post.data;
       <nav class="mt-16 grid gap-4 border-t border-slate-800 pt-8 sm:grid-cols-2">
         {older ? (
           <a href={`/posts/${older.id}/`} class="rounded-xl border border-slate-800 p-4 transition hover:border-accent/40">
-            <span class="font-mono text-xs text-slate-500">← anterior</span>
+            <span class="font-mono text-xs text-slate-500">← previous</span>
             <p class="mt-1 font-semibold text-white">{older.data.title}</p>
           </a>
         ) : <div />}
         {newer && (
           <a href={`/posts/${newer.id}/`} class="rounded-xl border border-slate-800 p-4 text-right transition hover:border-accent/40">
-            <span class="font-mono text-xs text-slate-500">siguiente →</span>
+            <span class="font-mono text-xs text-slate-500">next →</span>
             <p class="mt-1 font-semibold text-white">{newer.data.title}</p>
           </a>
         )}
