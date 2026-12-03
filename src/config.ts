@@ -36,4 +36,4 @@ export const CATEGORIES = [
 
 // Google Analytics 4. Posa aquí el teu "Measurement ID" (format G-XXXXXXXXXX).
 // Si el deixes buit, no es carrega res d'Analytics ni surt el bàner de cookies.
-export const GA_MEASUREMENT_ID = '';
+export const GA_MEASUREMENT_ID = 'G-BB8HQ65G9M';
