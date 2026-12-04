@@ -9,6 +9,8 @@ const blog = defineCollection({
     pubDatetime: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // Idioma del post. Les traduccions van a src/content/blog/<lang>/<slug>.md
+    lang: z.enum(['en', 'es', 'ca']).default('en'),
   }),
 });
 

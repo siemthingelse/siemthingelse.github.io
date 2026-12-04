@@ -9,20 +9,24 @@ import { SITE } from '../config';
 interface Props {
   title?: string;
   description?: string;
+  lang?: string;
+  /** Altres idiomes de la mateixa pàgina (per a hreflang). */
+  alternates?: { lang: string; href: string }[];
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, lang = SITE.lang, alternates = [] } = Astro.props;
 const fullTitle = title ? `${title} — ${SITE.title}` : `${SITE.title} — Cybersecurity, IoT & Homelab`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang={SITE.lang} class="dark">
+<html lang={lang} class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.length > 1 && alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={new URL(a.href, Astro.site)} />)}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

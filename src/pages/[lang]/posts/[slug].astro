@@ -1,0 +1,20 @@
+---
+// Versions en castellà (/es/posts/...) i català (/ca/posts/...) dels posts.
+import PostArticle from '../../../components/PostArticle.astro';
+import { getPosts, postSlug, type Post } from '../../../utils/posts';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of ['es', 'ca'] as const) {
+    const posts = await getPosts(lang);
+    paths.push(...posts.map((post, i) => ({
+      params: { lang, slug: postSlug(post) },
+      props: { post, newer: posts[i - 1], older: posts[i + 1] },
+    })));
+  }
+  return paths;
+}
+
+interface Props { post: Post; newer?: Post; older?: Post }
+---
+<PostArticle {...Astro.props} />

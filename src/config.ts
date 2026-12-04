@@ -9,6 +9,16 @@ export const SITE = {
   locale: 'en-GB',
 };
 
+// Idiomes dels posts. L'anglès és el principal (llistats, RSS, tags);
+// les versions en castellà i català es veuen des del selector de cada post.
+export const LANGS = {
+  en: { name: 'English', locale: 'en-GB', allPosts: '← all posts', minRead: 'min read', previous: '← previous', next: 'next →', readIn: 'Read in' },
+  es: { name: 'Español', locale: 'es-ES', allPosts: '← todos los posts', minRead: 'min de lectura', previous: '← anterior', next: 'siguiente →', readIn: 'Leer en' },
+  ca: { name: 'Català', locale: 'ca-ES', allPosts: '← tots els posts', minRead: 'min de lectura', previous: '← anterior', next: 'següent →', readIn: 'Llegeix en' },
+} as const;
+export type Lang = keyof typeof LANGS;
+export const DEFAULT_LANG: Lang = 'en';
+
 // Menú de navegació de la capçalera.
 export const NAV = [
   { label: 'Home', href: '/' },

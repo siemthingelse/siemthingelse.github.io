@@ -1,11 +1,31 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { DEFAULT_LANG, type Lang } from '../config';
 
 export type Post = CollectionEntry<'blog'>;
 
-/** Articles publicats (sense esborranys), del més nou al més antic. */
-export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+/** Slug del post sense el prefix d'idioma ("es/el-meu-post" → "el-meu-post"). */
+export function postSlug(post: Post): string {
+  return post.id.replace(/^(en|es|ca)\//, '');
+}
+
+/** URL pública del post en el seu idioma. */
+export function postUrl(post: Post): string {
+  const lang = post.data.lang;
+  return lang === DEFAULT_LANG ? `/posts/${postSlug(post)}/` : `/${lang}/posts/${postSlug(post)}/`;
+}
+
+/** Articles publicats (sense esborranys) d'un idioma, del més nou al més antic. */
+export async function getPosts(lang: Lang = DEFAULT_LANG): Promise<Post[]> {
+  const posts = await getCollection('blog', ({ data }) => !data.draft && data.lang === lang);
   return posts.sort((a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime());
+}
+
+/** Totes les versions publicades d'un post (inclosa la mateixa), ordenades en, es, ca. */
+export async function getTranslations(post: Post): Promise<Post[]> {
+  const slug = postSlug(post);
+  const all = await getCollection('blog', (p) => !p.data.draft && postSlug(p) === slug);
+  const order = ['en', 'es', 'ca'];
+  return all.sort((a, b) => order.indexOf(a.data.lang) - order.indexOf(b.data.lang));
 }
 
 /** Tags amb el nombre d'articles, ordenats per ús. */
