@@ -9,10 +9,9 @@ Meet Cota Coach: my personal training system built to guide my return to fitness
 
 ![Descripció de la imatge](../../assets/posts/cota-coach/garmin-strava-coach-diagram-5e1574.jpg)
 
-Right now, the medical guidelines are strict: zero impact sports. It is just low-impact gym sessions and indoor trainer rides, scaled up very gradually.
+Right now, medical guidelines are strict: no impact sports. I'm doing low-impact gym sessions and indoor trainer rides, scaled up very gradually.
 
-To manage this rehabilitation and future training, I have set up an automated, self-hosted stack to track, analyse, and plan everything.
-
+To manage this rehab and future training, I've set up an automated, self-hosted stack to track, analyse, and plan everything.
 ## The Architecture & Ecosystem
 
 The whole system ties together multiple local components, automations, and AI tools:
@@ -89,7 +88,7 @@ To filter out noise, the system only reports factors meeting a statistical signi
 
 ## 7. Strategic Analysis: Learning from 2023–2025
 
-By applying this engine across historical Garmin and Strava archives, I reverse-engineered the methodology my previous coach used to build my baseline:
+By applying this engine across historical Garmin and Strava archives, I evaluated the methodology used to build my baseline.
 
 * **Aggressive polarisation**: Aerobic base work in Zone 1 jumped from 25% to 55% of total training volume.
 * **Volume distribution**: High frequency (6–7 sessions a week) built around a single weekly quality/intensity session.
