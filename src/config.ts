@@ -30,10 +30,10 @@ export const NAV = [
 // Xarxes socials del peu de pàgina.
 // Per amagar-ne una, esborra-la de la llista.
 export const SOCIALS = [
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/jordi-auladell-rosell/', icon: 'linkedin' },
   { name: 'Instagram', href: 'https://www.instagram.com/siemthingelse/', icon: 'instagram' },
   { name: 'X', href: 'https://x.com/siemthingelse', icon: 'x' },
   { name: 'GitHub', href: 'https://github.com/siemthingelse', icon: 'github' },
-  { name: 'RSS', href: '/rss.xml', icon: 'rss' },
 ] as const;
 
 // Categories de la portada (icona + tag al qual enllacen).
