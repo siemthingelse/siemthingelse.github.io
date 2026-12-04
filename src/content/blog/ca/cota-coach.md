@@ -89,7 +89,7 @@ Per filtrar el soroll, el sistema només informa dels factors que compleixen un 
 
 ## 7. Anàlisi estratègica: aprenent del 2023–2025
 
-Aplicant aquest motor als arxius històrics de Garmin i Strava, he fet enginyeria inversa de la metodologia que va fer servir el meu entrenador anterior per construir la meva base:
+Aplicant aquest motor als arxius històrics de Garmin i Strava, he pogut construir la meva base:
 
 * **Polarització agressiva**: El treball de base aeròbica en Zona 1 va passar del 25 % al 55 % del volum total d'entrenament.
 * **Distribució del volum**: Freqüència alta (6–7 sessions a la setmana) construïda al voltant d'una única sessió setmanal de qualitat/intensitat.

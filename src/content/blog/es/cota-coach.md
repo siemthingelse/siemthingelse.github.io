@@ -90,7 +90,7 @@ Para filtrar el ruido, el sistema solo informa de los factores que alcanzan un u
 
 ## 7. Análisis estratégico: Aprendiendo de 2023–2025
 
-Aplicando este motor a los archivos históricos de Garmin y Strava, apliqué ingeniería inversa a la metodología que usaba mi entrenador anterior para construir mi base:
+Aplicando este motor a los archivos históricos de Garmin y Strava he podido construir mi base:
 
 * **Polarización agresiva**: El trabajo de base aeróbica en la Zona 1 saltó del 25 % al 55 % del volumen total de entrenamiento.
 * **Distribución del volumen**: Alta frecuencia (6–7 sesiones a semana) estructurada en torno a una única sesión semanal de calidad/intensidad.
