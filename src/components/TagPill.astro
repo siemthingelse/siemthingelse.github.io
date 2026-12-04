@@ -6,5 +6,5 @@ const { tag, count } = Astro.props;
   href={`/tags/${tag}/`}
   class="relative z-10 inline-flex items-center gap-1 rounded-md border border-accent/20 bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent transition hover:border-accent/60 hover:bg-accent/20"
 >
-  #{tag}{count !== undefined && <span class="text-slate-500">{count}</span>}
+  #{tag}{count !== undefined && <span class="text-subtle">{count}</span>}
 </a>

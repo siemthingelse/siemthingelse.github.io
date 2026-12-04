@@ -1,0 +1,74 @@
+---
+// Portada generada automàticament (SVG) per als posts sense imatge.
+// Cada post té una combinació de colors i un circuit diferents segons el slug.
+import { hash } from '../utils/covers';
+
+interface Props { seed: string; label?: string; tag?: string; class?: string }
+const { seed, label = '', tag, class: className = '' } = Astro.props;
+
+const palettes = [
+  ['#14f1c6', '#0ea5e9'],
+  ['#14f1c6', '#8b5cf6'],
+  ['#22d3ee', '#6366f1'],
+  ['#14f1c6', '#f59e0b'],
+  ['#2dd4bf', '#ec4899'],
+  ['#34d399', '#3b82f6'],
+];
+let h = hash(seed);
+const rnd = () => {
+  h ^= h << 13; h ^= h >>> 17; h ^= h << 5; h >>>= 0;
+  return h / 4294967296;
+};
+const [c1, c2] = palettes[Math.floor(rnd() * palettes.length)];
+const id = `g${hash(seed).toString(36)}`;
+
+// Línies de circuit amb angles rectes
+const traces = Array.from({ length: 9 }, () => {
+  let x = Math.round(rnd() * 24) * 50;
+  let y = Math.round(rnd() * 12) * 50;
+  const pts = [[x, y]];
+  for (let i = 0; i < 3; i++) {
+    if (i % 2 === 0) x += (rnd() > 0.5 ? 1 : -1) * Math.round(2 + rnd() * 6) * 50;
+    else y += (rnd() > 0.5 ? 1 : -1) * Math.round(1 + rnd() * 4) * 50;
+    pts.push([x, y]);
+  }
+  return pts;
+});
+const cx = 250 + Math.round(rnd() * 700);
+const cy = 150 + Math.round(rnd() * 300);
+---
+<svg class={className} viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050912" />
+      <stop offset="1" stop-color="#0b1424" />
+    </linearGradient>
+    <radialGradient id={`${id}-a`} cx={cx / 1200} cy={cy / 630} r="0.55">
+      <stop offset="0" stop-color={c1} stop-opacity="0.45" />
+      <stop offset="1" stop-color={c1} stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id={`${id}-b`} cx={1 - cx / 1200} cy={1 - cy / 630} r="0.6">
+      <stop offset="0" stop-color={c2} stop-opacity="0.35" />
+      <stop offset="1" stop-color={c2} stop-opacity="0" />
+    </radialGradient>
+    <pattern id={`${id}-grid`} width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#ffffff" stroke-opacity="0.05" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill={`url(#${id}-bg)`} />
+  <rect width="1200" height="630" fill={`url(#${id}-grid)`} />
+  <rect width="1200" height="630" fill={`url(#${id}-a)`} />
+  <rect width="1200" height="630" fill={`url(#${id}-b)`} />
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    {traces.map((pts, i) => (
+      <>
+        <polyline points={pts.map((p) => p.join(',')).join(' ')} stroke={i % 2 ? c2 : c1} stroke-opacity="0.55" />
+        <circle cx={pts[pts.length - 1][0]} cy={pts[pts.length - 1][1]} r="7" fill="#050912" stroke={i % 2 ? c2 : c1} />
+      </>
+    ))}
+  </g>
+  <g transform="translate(600 300)" fill="none" stroke={c1} stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-120 -70 L-40 0 L-120 70" />
+    <path d="M10 80 H120" />
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+---
+// Graella bento amb filtres instantanis per tema.
+import PostCard from './PostCard.astro';
+import { getTags, type Post } from '../utils/posts';
+
+interface Props { posts: Post[]; filters?: boolean; id?: string }
+const { posts, filters = true, id = 'posts' } = Astro.props;
+const tags = getTags(posts);
+// Patró bento que es repeteix cada 6 targetes
+const sizeFor = (i: number): 'lg' | 'wide' | 'sm' => {
+  if (posts.length < 3) return 'sm';
+  const m = i % 6;
+  return m === 0 ? 'lg' : m === 4 ? 'wide' : 'sm';
+};
+---
+<div data-grid-root id={id}>
+  {filters && tags.length > 1 && (
+    <div class="-mx-5 mb-8 flex items-center gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 [&>*]:shrink-0" role="toolbar" aria-label="Filter by topic">
+      <span class="mr-1 font-mono text-xs text-subtle">$ grep</span>
+      <button type="button" data-filter="" aria-pressed="true" class="filter-btn">all <span class="opacity-60">{posts.length}</span></button>
+      {tags.map(({ tag, count }) => (
+        <button type="button" data-filter={tag} aria-pressed="false" class="filter-btn">#{tag} <span class="opacity-60">{count}</span></button>
+      ))}
+    </div>
+  )}
+  <div class="bento grid grid-flow-dense auto-rows-auto gap-5 md:grid-cols-3">
+    {posts.map((post, i) => <PostCard post={post} size={sizeFor(i)} delay={(i % 3) * 80} />)}
+  </div>
+  <p data-empty hidden class="mt-6 font-mono text-sm text-subtle">// no posts with that tag yet</p>
+</div>
+
+<style is:global>
+  .filter-btn {
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    padding: 0.3rem 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    transition: all 0.2s ease;
+  }
+  .filter-btn:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--fg); }
+  .filter-btn[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-grid-root]').forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const grid = root.querySelector<HTMLElement>('.bento')!;
+    const cards = root.querySelectorAll<HTMLElement>('[data-post]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+
+    const apply = (tag: string) => {
+      let shown = 0;
+      cards.forEach((c) => {
+        const match = !tag || (c.dataset.tags ?? '').split(' ').includes(tag);
+        c.hidden = !match;
+        if (match) { shown++; c.classList.add('is-visible'); }
+      });
+      grid.classList.toggle('is-filtered', !!tag);
+      empty.hidden = shown > 0;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.filter ?? '') === tag)));
+      const url = new URL(location.href);
+      tag ? url.searchParams.set('tag', tag) : url.searchParams.delete('tag');
+      history.replaceState(null, '', url);
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? '')));
+    const initial = new URL(location.href).searchParams.get('tag');
+    if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial);
+  });
+</script>

@@ -1,17 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostCard from '../../components/PostCard.astro';
+import PostGrid from '../../components/PostGrid.astro';
 import { getPosts } from '../../utils/posts';
 
 const posts = await getPosts();
 ---
 <BaseLayout title="Posts" description="All blog posts.">
-  <section class="mx-auto max-w-5xl px-6 py-16">
-    <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">// archive</p>
-    <h1 class="mt-3 text-4xl font-bold tracking-tight text-white">Posts</h1>
-    <p class="mt-3 text-slate-400">{posts.length} {posts.length === 1 ? 'post published' : 'posts published'}.</p>
-    <div class="mt-10 grid gap-6 md:grid-cols-2">
-      {posts.map((post) => <PostCard post={post} />)}
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-6">
+    <p data-reveal class="font-mono text-xs uppercase tracking-[0.2em] text-accent">// archive</p>
+    <h1 data-reveal class="mt-3 text-4xl font-extrabold tracking-tight text-fg sm:text-5xl">Posts</h1>
+    <p data-reveal class="mt-3 text-muted">{posts.length} {posts.length === 1 ? 'post published' : 'posts published'}. Filter by topic below.</p>
+    <div class="mt-10">
+      <PostGrid posts={posts} />
     </div>
   </section>
 </BaseLayout>

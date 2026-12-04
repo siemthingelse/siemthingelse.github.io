@@ -1,0 +1,67 @@
+---
+// Finestra de terminal de la portada amb efecte d'escriptura.
+// El contingut ja és a l'HTML (sense JS també es veu); el JS només l'anima.
+import { postSlug, postUrl, type Post } from '../utils/posts';
+
+interface Props { posts: Post[]; tags: string[] }
+const { posts, tags } = Astro.props;
+const date = (d: Date) => d.toISOString().slice(0, 10);
+---
+<div class="overflow-hidden rounded-2xl border border-white/10 bg-[#060a12] shadow-[0_30px_80px_-30px_rgb(20_241_198/0.35)] ring-1 ring-black/5">
+  <div class="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
+    <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
+    <span class="h-3 w-3 rounded-full bg-[#febc2e]"></span>
+    <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+    <span class="ml-3 font-mono text-xs text-slate-400">jordi@lumon: ~/siemthing-else</span>
+  </div>
+  <div id="term" class="min-h-[300px] space-y-1 p-5 font-mono text-[13px] leading-relaxed text-slate-300 sm:text-sm">
+    <p data-cmd><span class="text-mint">$</span> <span data-type>whoami</span></p>
+    <p data-out class="text-slate-400">jordi · blue team, local IoT &amp; homelab tinkerer</p>
+    <p data-cmd class="pt-2"><span class="text-mint">$</span> <span data-type>ls -t posts/ | head</span></p>
+    {posts.map((p) => (
+      <p data-out class="truncate">
+        <span class="text-slate-500">{date(p.data.pubDatetime)}</span>{'  '}
+        <a href={postUrl(p)} class="text-slate-100 underline-offset-4 hover:text-mint hover:underline">{postSlug(p)}.md</a>
+      </p>
+    ))}
+    <p data-cmd class="pt-2"><span class="text-mint">$</span> <span data-type>cat topics.txt</span></p>
+    <p data-out class="text-sky-300">{tags.map((t) => `#${t}`).join('  ')}</p>
+    <p data-cmd class="pt-2"><span class="text-mint">$</span> <span class="caret" aria-hidden="true"></span></p>
+  </div>
+</div>
+
+<script>
+  const term = document.getElementById('term');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (term && !reduce) {
+    const lines = [...term.children] as HTMLElement[];
+    const typed = lines.map((l) => {
+      const t = l.querySelector<HTMLElement>('[data-type]');
+      return t ? t.textContent ?? '' : null;
+    });
+    lines.forEach((l, i) => {
+      l.style.visibility = 'hidden';
+      const t = l.querySelector<HTMLElement>('[data-type]');
+      if (t) t.textContent = '';
+    });
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      await sleep(300);
+      for (let i = 0; i < lines.length; i++) {
+        const l = lines[i];
+        l.style.visibility = 'visible';
+        const t = l.querySelector<HTMLElement>('[data-type]');
+        const text = typed[i];
+        if (t && text) {
+          for (const ch of text) {
+            t.textContent += ch;
+            await sleep(45 + Math.random() * 50);
+          }
+          await sleep(250);
+        } else {
+          await sleep(l.hasAttribute('data-out') ? 70 : 0);
+        }
+      }
+    })();
+  }
+</script>

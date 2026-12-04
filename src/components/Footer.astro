@@ -4,12 +4,12 @@ import SocialIcon from './SocialIcon.astro';
 
 const year = new Date().getFullYear();
 ---
-<footer class="mt-24 border-t border-slate-800/80">
-  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row">
+<footer class="mt-24 border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row">
     <div class="text-center sm:text-left">
-      <p class="flex items-center justify-center gap-2 font-bold text-white sm:justify-start"><img src="/logo-mark.png" alt="" width="24" height="24" class="h-6 w-6 rounded" /><span><span class="text-accent">SIEM</span>thing Else</span></p>
-      <p class="mt-1 text-sm text-slate-500">© {year} {SITE.author} · {SITE.tagline}</p>
-      <p class="mt-1 text-xs text-slate-600"><a href="/privacy/" class="hover:text-slate-400">Privacy</a>{GA_MEASUREMENT_ID && <> · <a href="#" data-cookie-settings class="hover:text-slate-400">Cookie settings</a></>}</p>
+      <p class="flex items-center justify-center gap-2 font-bold text-fg sm:justify-start"><img src="/logo-mark.png" alt="" width="24" height="24" class="h-6 w-6 rounded" /><span><span class="text-accent">SIEM</span>thing Else</span></p>
+      <p class="mt-1 text-sm text-subtle">© {year} {SITE.author} · {SITE.tagline}</p>
+      <p class="mt-1 text-xs text-subtle"><a href="/privacy/" class="hover:text-muted">Privacy</a>{GA_MEASUREMENT_ID && <> · <a href="#" data-cookie-settings class="hover:text-muted">Cookie settings</a></>}</p>
     </div>
     <ul class="flex items-center gap-2">
       {SOCIALS.map((s) => (
@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
             title={s.name}
             target={s.href.startsWith('http') ? '_blank' : undefined}
             rel={s.href.startsWith('http') ? 'noopener noreferrer me' : undefined}
-            class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 text-slate-400 transition hover:border-accent/50 hover:text-accent"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted transition hover:border-accent/50 hover:text-accent"
           >
             <SocialIcon icon={s.icon} />
           </a>
