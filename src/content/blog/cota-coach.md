@@ -7,12 +7,14 @@ draft: false
 ---
 Meet Cota Coach: my personal training system built to guide my return to fitness following a knee injury.
 
-![Descripció de la imatge](../../assets/posts/cota-coach/garmin-strava-coach-diagram-5e1574.jpg)
+![Descripció de la imatge](../../assets/posts/cota-coach/cota-coach-4b63a1.png)
 
 Right now, medical guidelines are strict: no impact sports. I'm doing low-impact gym sessions and indoor trainer rides, scaled up very gradually.
 
 To manage this rehab and future training, I've set up an automated, self-hosted stack to track, analyse, and plan everything.
 ## The Architecture & Ecosystem
+
+![Descripció de la imatge](../../assets/posts/cota-coach/garmin-strava-coach-diagram-5e1574.jpg)
 
 The whole system ties together multiple local components, automations, and AI tools:
 
@@ -51,6 +53,8 @@ To get an accurate PMC without Garmin's built-in biases, training load is calcul
 * **Validation**: Power-based and HR-based TSS show a solid correlation of 0.89–0.92 across the dataset.
 
 ## 3. High-Resolution Per-Activity Metrics
+
+![Descripció de la imatge](../../assets/posts/cota-coach/cota-coach-2-ed22b8.png)
 
 Every session is parsed second by second at 1 Hz via `analysis.py` to extract granular physiological metrics:
 

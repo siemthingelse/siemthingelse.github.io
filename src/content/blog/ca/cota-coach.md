@@ -1,5 +1,5 @@
 ---
-title: "Cota Coach, recuperant-me d'un trencament de menisc amb Garmin, Strava i un entrenador d'IA"
+title: "Cota Coach"
 description: "Entrenador d'IA casolà amb Garmin, Strava i Claude per recuperar-me d'un trencament de menisc: anàlisi FIT, TSS/CTL i plans al rellotge."
 pubDatetime: 2026-12-04T20:55:54Z
 tags: ["garmin", "ai", "recovering", "aicoach"]
@@ -8,12 +8,14 @@ lang: ca
 ---
 Us presento Cota Coach: el meu propi sistema d'entrenament personal, creat per guiar-me mentre recupero la forma física després d'una lesió al genoll.
 
-![Descripció de la imatge](../../../assets/posts/cota-coach/garmin-strava-coach-diagram-5e1574.jpg)
+![Descripció de la imatge](../../../assets/posts/cota-coach/cota-coach-4b63a1.png)
 
 Ara mateix, les indicacions mèdiques són estrictes: zero esports d'impacte. De moment em toca limitar-me a sessions de gimnàs de baix impacte i corró a casa, augmentant la càrrega molt a poc.
 
 Per gestionar aquesta rehabilitació i els futurs entrenaments, he muntat un stack automatitzat i self-hosted per fer-ne el seguiment, analitzar-ho i planificar-ho tot.
 ## L'arquitectura i l'ecosistema
+
+![Descripció de la imatge](../../../assets/posts/cota-coach/garmin-strava-coach-diagram-5e1574.jpg)
 
 Tot el sistema enllaça diversos components locals, automatitzacions i eines d'IA:
 
@@ -52,6 +54,8 @@ Per obtenir un PMC precís sense els biaixos propis de Garmin, la càrrega d'ent
 * **Validació**: El TSS basat en potència i el basat en freqüència cardíaca mostren una correlació sòlida de 0,89–0,92 en tot el conjunt de dades.
 
 ## 3. Mètriques d'alta resolució per activitat
+
+![Descripció de la imatge](../../../assets/posts/cota-coach/cota-coach-2-ed22b8.png)
 
 Cada sessió es processa segon a segon a 1 Hz mitjançant `analysis.py` per extreure mètriques fisiològiques granulars:
 
